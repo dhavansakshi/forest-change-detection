@@ -1,0 +1,333 @@
+{% extends "base.html" %} {% block title %}Single Image Analysis - Forest
+Vegetation Report {% endblock %} {% block content %}
+<style>
+  .results-container {
+    padding: 40px 0;
+  }
+
+  .result-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .result-badge {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .badge-high {
+    background: linear-gradient(135deg, #10b981, #34d399);
+    color: white;
+    box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+  }
+
+  .badge-medium {
+    background: linear-gradient(135deg, #f59e0b, #fbbf24);
+    color: white;
+    box-shadow: 0 10px 30px rgba(245, 158, 11, 0.3);
+  }
+
+  .badge-low {
+    background: linear-gradient(135deg, #ef4444, #f87171);
+    color: white;
+    box-shadow: 0 10px 30px rgba(239, 68, 68, 0.3);
+  }
+
+  .result-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+  }
+
+  .result-subtitle {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+  }
+
+  .main-metric {
+    background: rgba(30, 41, 59, 0.8);
+    border: 2px solid var(--card-border);
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    margin-bottom: 40px;
+    transition: all 0.3s;
+  }
+
+  .main-metric:hover {
+    border-color: var(--primary);
+  }
+
+  .main-metric-value {
+    font-size: 4rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary-light), #6ee7b7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+  }
+
+  .main-metric-label {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+  }
+
+  .image-section {
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 32px;
+    backdrop-filter: blur(10px);
+    margin-bottom: 40px;
+  }
+
+  .image-label {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+  }
+
+  .image-container {
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid var(--card-border);
+  }
+
+  .image-container img {
+    width: 100%;
+    display: block;
+    max-height: 500px;
+    object-fit: cover;
+  }
+
+  .analysis-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .detail-card {
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 24px;
+    backdrop-filter: blur(10px);
+  }
+
+  .detail-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-4px);
+  }
+
+  .detail-icon {
+    font-size: 2rem;
+    margin-bottom: 12px;
+  }
+
+  .detail-title {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  .detail-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .progress-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(148, 163, 184, 0.2);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 12px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-light), #6ee7b7);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+  }
+
+  .interpretation {
+    background: rgba(16, 185, 129, 0.05);
+    border-left: 4px solid var(--primary);
+    border-radius: 4px;
+    padding: 20px;
+    margin-bottom: 40px;
+  }
+
+  .interpretation-title {
+    color: var(--primary-light);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+
+  .interpretation-text {
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .vegetation-rating {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .rating-label {
+    color: var(--text-tertiary);
+    font-size: 0.9rem;
+  }
+
+  .rating-stars {
+    display: flex;
+    gap: 4px;
+  }
+
+  .star {
+    font-size: 1.5rem;
+  }
+</style>
+
+<div class="results-container">
+  <div class="container">
+    <div class="result-header">
+      <div
+        class="result-badge {% if result.forest_percentage >= 50 %}badge-high{% elif result.forest_percentage >= 20 %}badge-medium{% else %}badge-low{% endif %}"
+      >
+        {% if result.forest_percentage >= 50 %} ✅ High Coverage {% elif
+        result.forest_percentage >= 20 %} ⚠️ Moderate Coverage {% else %} ❌ Low
+        Coverage {% endif %}
+      </div>
+      <div class="result-title">{{ result.label }}</div>
+      <p class="result-subtitle">Quick vegetation analysis report</p>
+    </div>
+
+    <div class="main-metric">
+      <div class="main-metric-value">{{ result.forest_percentage }}%</div>
+      <div class="main-metric-label">Forest Coverage Detected</div>
+      <div class="progress-bar">
+        <div
+          class="progress-fill"
+          style="width: {{ result.forest_percentage }}%"
+        ></div>
+      </div>
+    </div>
+
+    <div class="analysis-details">
+      <div class="detail-card">
+        <div class="detail-icon">📊</div>
+        <div class="detail-title">Coverage Status</div>
+        <div class="detail-value">
+          {% if result.forest_percentage >= 50 %} Dense Forest {% elif
+          result.forest_percentage >= 20 %} Moderate Vegetation {% else %}
+          Sparse Coverage {% endif %}
+        </div>
+      </div>
+      <div class="detail-card">
+        <div class="detail-icon">🔍</div>
+        <div class="detail-title">Classification</div>
+        <div class="detail-value">
+          {% if result.forest_percentage >= 50 %} Type: Forest {% elif
+          result.forest_percentage >= 20 %} Type: Savanna/Grassland {% else %}
+          Type: Urban/Barren {% endif %}
+        </div>
+      </div>
+      <div class="detail-card">
+        <div class="detail-icon">⚙️</div>
+        <div class="detail-title">Method</div>
+        <div class="detail-value">HSV Analysis</div>
+      </div>
+    </div>
+
+    <div class="interpretation">
+      <div class="interpretation-title">🔬 Analysis Interpretation</div>
+      <div class="interpretation-text">
+        {% if result.forest_percentage >= 50 %}
+        <p>
+          📈 <strong>High Forest Coverage Detected:</strong> This image shows
+          significant vegetation with dense forest cover. The area demonstrates
+          healthy green vegetation in HSV color space analysis, indicating
+          well-established forest or heavily vegetated regions.
+        </p>
+        {% elif result.forest_percentage >= 20 %}
+        <p>
+          📊 <strong>Moderate Vegetation Coverage:</strong> This area contains a
+          mix of vegetated and non-vegetated regions. Could be transitional
+          zones, agricultural areas, or partially forested regions with some
+          clearings.
+        </p>
+        {% else %}
+        <p>
+          📉 <strong>Low Vegetation Coverage:</strong> This image shows minimal
+          forest or vegetation coverage. The area appears to be primarily urban,
+          barren land, or heavily deforested regions with sparse vegetation.
+        </p>
+        {% endif %}
+      </div>
+      <div class="vegetation-rating">
+        <span class="rating-label">Vegetation Confidence:</span>
+        <div class="rating-stars">
+          {% for i in range(5) %}
+          <span class="star"
+            >{% if i < (result.forest_percentage / 20) | int %}⭐{% else %}☆{%
+            endif %}</span
+          >
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="image-section">
+      <div class="image-label">📸 Analyzed Image</div>
+      <div class="image-container">
+        <img
+          src="{{ url_for('static', filename='uploads/' + image) }}"
+          alt="Uploaded image"
+        />
+      </div>
+    </div>
+
+    <div
+      style="
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        margin-top: 30px;
+      "
+    >
+      <a href="/" style="text-decoration: none">
+        <button class="btn-primary btn-small">← Analyze Another Image</button>
+      </a>
+      <a href="/" style="text-decoration: none">
+        <button class="btn-secondary btn-small">↺ Compare Two Images</button>
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

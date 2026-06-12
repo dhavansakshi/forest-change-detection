@@ -1,0 +1,290 @@
+{% extends "base.html" %} {% block title %}Forest Change Detection - AI Analysis
+Platform{% endblock %} {% block content %}
+<div class="main-content">
+  <div class="container">
+    <div style="text-align: center; margin-bottom: 60px">
+      <div
+        style="
+          display: inline-block;
+          padding: 12px 24px;
+          background: rgba(16, 185, 129, 0.1);
+          border-radius: 20px;
+          border: 1px solid rgba(16, 185, 129, 0.3);
+          margin-bottom: 20px;
+        "
+      >
+        <span
+          style="
+            color: var(--primary-light);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+          "
+          >🤖 Advanced AI Analysis</span
+        >
+      </div>
+      <h1
+        style="
+          font-size: 3.5rem;
+          font-weight: 800;
+          margin-bottom: 20px;
+          background: linear-gradient(135deg, var(--primary-light), #6ee7b7);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+        "
+      >
+        Forest Change Detection
+      </h1>
+      <p
+        style="
+          font-size: 1.2rem;
+          color: var(--text-secondary);
+          max-width: 600px;
+          margin: 0 auto;
+          line-height: 1.8;
+        "
+      >
+        Leverage cutting-edge AI algorithms to analyze satellite imagery and
+        detect forest changes with precision. Compare vegetation patterns across
+        time periods or analyze single images.
+      </p>
+    </div>
+
+    <div class="grid" style="max-width: 900px; margin: 0 auto">
+      <!-- Compare Mode Card -->
+      <div class="card">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+          "
+        >
+          <span style="font-size: 1.8rem">📊</span>
+          <div class="card-title">Change Detection</div>
+        </div>
+        <p class="card-description">
+          Upload before and after satellite images to detect forest coverage
+          changes, deforestation patterns, and afforestation areas with detailed
+          analytics.
+        </p>
+
+        <form method="post" enctype="multipart/form-data">
+          <div class="file-input-wrapper">
+            <label for="before">📸 Before Image</label>
+            <input
+              id="before"
+              type="file"
+              name="before"
+              accept="image/*"
+              onchange="updateLabel(this, 'before-label')"
+            />
+            <label for="before" class="file-input-label" id="before-label">
+              <span>📁</span>
+              <span>Click to upload or drag and drop</span>
+            </label>
+          </div>
+
+          <div class="file-input-wrapper">
+            <label for="after">📸 After Image</label>
+            <input
+              id="after"
+              type="file"
+              name="after"
+              accept="image/*"
+              onchange="updateLabel(this, 'after-label')"
+            />
+            <label for="after" class="file-input-label" id="after-label">
+              <span>📁</span>
+              <span>Click to upload or drag and drop</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn-primary" style="margin-bottom: 12px">
+            ⚡ Analyze Changes
+          </button>
+          <p class="hint">
+            Recommended: Same resolution for both images. Supported formats:
+            JPG, PNG, GIF
+          </p>
+        </form>
+      </div>
+
+      <!-- Single Image Card -->
+      <div class="card">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+          "
+        >
+          <span style="font-size: 1.8rem">🔍</span>
+          <div class="card-title">Single Image Analysis</div>
+        </div>
+        <p class="card-description">
+          Upload a single satellite image to get vegetation coverage estimation
+          and forest density analysis in seconds.
+        </p>
+
+        <form method="post" enctype="multipart/form-data">
+          <div class="file-input-wrapper">
+            <label for="single_image">📸 Image to Analyze</label>
+            <input
+              id="single_image"
+              type="file"
+              name="before"
+              accept="image/*"
+              onchange="updateLabel(this, 'single-label')"
+            />
+            <label
+              for="single_image"
+              class="file-input-label"
+              id="single-label"
+            >
+              <span>📁</span>
+              <span>Click to upload or drag and drop</span>
+            </label>
+          </div>
+
+          <button
+            type="submit"
+            class="btn-secondary"
+            style="margin-bottom: 12px"
+          >
+            ⚡ Analyze Vegetation
+          </button>
+          <p class="hint">
+            QuickLook mode: Get instant forest coverage estimates
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="container">
+    <div class="section-title">How It Works</div>
+    <div
+      style="
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 24px;
+        max-width: 900px;
+        margin: 0 auto;
+      "
+    >
+      <div style="text-align: center">
+        <div
+          style="
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(
+              135deg,
+              var(--primary),
+              var(--primary-light)
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 1.8rem;
+          "
+        >
+          1️⃣
+        </div>
+        <h3 style="margin-bottom: 10px; color: var(--text-primary)">
+          Upload Images
+        </h3>
+        <p style="color: var(--text-tertiary); line-height: 1.6">
+          Select satellite or aerial images for analysis
+        </p>
+      </div>
+      <div style="text-align: center">
+        <div
+          style="
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary), #fbbf24);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 1.8rem;
+          "
+        >
+          2️⃣
+        </div>
+        <h3 style="margin-bottom: 10px; color: var(--text-primary)">
+          AI Processing
+        </h3>
+        <p style="color: var(--text-tertiary); line-height: 1.6">
+          Advanced algorithms analyze vegetation patterns
+        </p>
+      </div>
+      <div style="text-align: center">
+        <div
+          style="
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 1.8rem;
+          "
+        >
+          3️⃣
+        </div>
+        <h3 style="margin-bottom: 10px; color: var(--text-primary)">
+          Get Results
+        </h3>
+        <p style="color: var(--text-tertiary); line-height: 1.6">
+          Detailed reports with percentages and insights
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function updateLabel(input, labelId) {
+    const label = document.getElementById(labelId);
+    if (input.files && input.files[0]) {
+      label.classList.add("has-file");
+      label.innerHTML = `<span>✓</span><span>${input.files[0].name}</span>`;
+    }
+  }
+
+  // Drag and drop support
+  document.querySelectorAll(".file-input-label").forEach((label) => {
+    ["dragenter", "dragover", "dragleave", "drop"].forEach((eventName) => {
+      label.addEventListener(eventName, preventDefaults, false);
+    });
+
+    function preventDefaults(e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+
+    label.addEventListener("drop", handleDrop, false);
+
+    function handleDrop(e) {
+      const dt = e.dataTransfer;
+      const files = dt.files;
+      const input = label.previousElementSibling;
+      input.files = files;
+      updateLabel(input, label.id);
+    }
+  });
+</script>
+{% endblock %}

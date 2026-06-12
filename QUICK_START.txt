@@ -1,0 +1,73 @@
+# 🚀 QUICK START - 3 Steps to Run
+
+## For Windows Users:
+
+### Step 1: Extract ZIP
+Right-click the ZIP file → Extract All
+
+### Step 2: Run Setup
+Double-click `setup.bat` and wait for it to finish
+
+### Step 3: Start Application
+```bash
+python app.py
+```
+
+Open: `http://127.0.0.1:5000`
+
+---
+
+## For Mac/Linux Users:
+
+### Step 1: Extract ZIP
+```bash
+unzip forest-change-detection.zip
+cd forest-change-detection
+```
+
+### Step 2: Run Setup
+```bash
+chmod +x setup.sh
+./setup.sh
+```
+
+### Step 3: Start Application
+```bash
+python app.py
+```
+
+Open: `http://127.0.0.1:5000`
+
+---
+
+## ⚠️ Requirements
+
+- **Python 3.8+** (Download: https://www.python.org/)
+- **2GB RAM** minimum
+- **Modern browser** (Chrome, Firefox, Edge, Safari)
+
+---
+
+## 🎯 What to Do
+
+1. Upload **before image** and **after image** to compare forest changes
+2. OR upload **single image** to check vegetation coverage
+3. See detailed analysis with percentages and insights
+
+---
+
+## ❓ Issues?
+
+**Port 5000 already in use?**
+- Edit `app.py` line 51, change `port=5000` to `port=5001`
+- Access at `http://127.0.0.1:5001`
+
+**ModuleNotFoundError?**
+- Make sure you ran the `setup.bat` (Windows) or `setup.sh` (Mac/Linux)
+
+**More help?**
+- Read `SETUP_GUIDE.md` in the project folder
+
+---
+
+**Enjoy exploring ForestAI! 🌍🌱**

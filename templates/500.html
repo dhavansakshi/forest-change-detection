@@ -1,0 +1,47 @@
+{% extends "base.html" %} {% block title %}Server Error - 500{% endblock %} {%
+block content %}
+<div
+  style="max-height: calc(100vh - 200px); display: flex; align-items: center"
+>
+  <div class="container" style="text-align: center">
+    <div style="margin-bottom: 30px">
+      <div style="font-size: 5rem; margin-bottom: 20px">⚠️🌲</div>
+      <h1 style="font-size: 3rem; font-weight: 800; margin-bottom: 10px">
+        <span
+          style="
+            background: linear-gradient(135deg, #f87171, #fca5a5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+          "
+          >500</span
+        >
+      </h1>
+      <p
+        style="
+          font-size: 1.5rem;
+          color: var(--text-secondary);
+          margin-bottom: 20px;
+        "
+      >
+        The forest analysis system encountered an error.
+      </p>
+      <p
+        style="
+          color: var(--text-tertiary);
+          margin-bottom: 30px;
+          font-size: 1.05rem;
+        "
+      >
+        Something went wrong on our end. Our team is working to fix it. Please
+        try again later.
+      </p>
+    </div>
+    <a href="/" style="text-decoration: none">
+      <button class="btn-primary" style="width: auto; padding: 14px 32px">
+        ← Return to Home
+      </button>
+    </a>
+  </div>
+</div>
+{% endblock %}

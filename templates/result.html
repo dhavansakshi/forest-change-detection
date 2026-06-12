@@ -1,0 +1,322 @@
+{% extends "base.html" %} {% block title %}Analysis Results - Forest Change
+Detection {% endblock %} {% block content %}
+<style>
+  .results-container {
+    padding: 40px 0;
+  }
+
+  .result-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .result-badge {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .badge-afforestation {
+    background: linear-gradient(135deg, #10b981, #34d399);
+    color: white;
+    box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+  }
+
+  .badge-deforestation {
+    background: linear-gradient(135deg, #ef4444, #f87171);
+    color: white;
+    box-shadow: 0 10px 30px rgba(239, 68, 68, 0.3);
+  }
+
+  .result-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+  }
+
+  .result-subtitle {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .metric-card {
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s;
+  }
+
+  .metric-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-4px);
+  }
+
+  .metric-label {
+    color: var(--text-tertiary);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  .metric-value {
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary-light), #6ee7b7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .metric-change {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-top: 8px;
+  }
+
+  .metric-positive {
+    color: #10b981;
+  }
+
+  .metric-negative {
+    color: #ef4444;
+  }
+
+  .comparison-section {
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 32px;
+    backdrop-filter: blur(10px);
+    margin-bottom: 40px;
+  }
+
+  .comparison-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: var(--text-primary);
+  }
+
+  .image-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .image-card {
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid var(--card-border);
+  }
+
+  .image-label {
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.3);
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .image-card img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  .action-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 30px;
+  }
+
+  .btn-back {
+    background: rgba(148, 163, 184, 0.1);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    color: var(--text-secondary);
+  }
+
+  .btn-back:hover {
+    background: rgba(148, 163, 184, 0.2);
+    border-color: rgba(148, 163, 184, 0.5);
+  }
+
+  .change-indicator {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 8px;
+  }
+
+  .positive-indicator {
+    background: #10b981;
+  }
+
+  .negative-indicator {
+    background: #ef4444;
+  }
+</style>
+
+<div class="results-container">
+  <div class="container">
+    <div class="result-header">
+      <div
+        class="result-badge {% if result.change_percentage > 0 %}badge-afforestation{% else %}badge-deforestation{% endif %}"
+      >
+        <span
+          class="change-indicator {% if result.change_percentage > 0 %}positive-indicator{% else %}negative-indicator{% endif %}"
+        ></span>
+        {{ result.result }}
+      </div>
+      <div class="result-title">Analysis Complete</div>
+      <p class="result-subtitle">
+        Comprehensive forest change detection results
+      </p>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label">🌿 Before Coverage</div>
+        <div class="metric-value">{{ result.before_percentage }}%</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">🌱 After Coverage</div>
+        <div class="metric-value">{{ result.after_percentage }}%</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">📊 Change Rate</div>
+        <div
+          class="metric-value metric-{% if result.change_percentage > 0 %}positive{% else %}negative{% endif %}"
+        >
+          {% if result.change_percentage > 0 %}+{% endif %}{{
+          result.change_percentage }}%
+        </div>
+      </div>
+    </div>
+
+    <div class="comparison-section">
+      <div class="comparison-title">📸 Image Comparison</div>
+      <div class="image-grid">
+        <div class="image-card">
+          <div class="image-label">📅 Before Image</div>
+          <img
+            src="{{ url_for('static', filename='uploads/' + before_img) }}"
+            alt="Before image"
+          />
+        </div>
+        <div class="image-card">
+          <div class="image-label">📅 After Image</div>
+          <img
+            src="{{ url_for('static', filename='uploads/' + after_img) }}"
+            alt="After image"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="comparison-section"
+      style="
+        background: rgba(16, 185, 129, 0.05);
+        border-color: rgba(16, 185, 129, 0.2);
+      "
+    >
+      <div
+        class="comparison-title"
+        style="
+          background: linear-gradient(135deg, var(--primary-light), #6ee7b7);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+        "
+      >
+        📈 Detailed Insights
+      </div>
+      <div
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+          gap: 20px;
+        "
+      >
+        <div>
+          <p
+            style="
+              color: var(--text-tertiary);
+              font-size: 0.9rem;
+              text-transform: uppercase;
+              margin-bottom: 8px;
+            "
+          >
+            Forest Status
+          </p>
+          <p style="font-size: 1.1rem; color: var(--text-primary)">
+            {% if result.change_percentage > 0 %} ✅ Positive trend - Forest is
+            expanding {% elif result.change_percentage < 0 %} ⚠️ Negative trend
+            - Forest is declining {% else %} ➖ Stable conditions {% endif %}
+          </p>
+        </div>
+        <div>
+          <p
+            style="
+              color: var(--text-tertiary);
+              font-size: 0.9rem;
+              text-transform: uppercase;
+              margin-bottom: 8px;
+            "
+          >
+            Magnitude
+          </p>
+          <p style="font-size: 1.1rem; color: var(--text-primary)">
+            {{ result.change_percentage|abs }}% change detected
+          </p>
+        </div>
+        <div>
+          <p
+            style="
+              color: var(--text-tertiary);
+              font-size: 0.9rem;
+              text-transform: uppercase;
+              margin-bottom: 8px;
+            "
+          >
+            Algorithm
+          </p>
+          <p style="font-size: 1.1rem; color: var(--text-primary)">
+            HSV-based Vegetation Detection
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-buttons">
+      <a href="/" style="text-decoration: none">
+        <button class="btn-primary btn-small">← Analyze Another</button>
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}
